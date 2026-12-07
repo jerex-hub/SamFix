@@ -17,7 +17,7 @@ $shop = [
     'name'       => defined('SHOP_NAME') ? SHOP_NAME : 'Downtown Service Center',
     'address'    => defined('SHOP_ADDRESS') ? SHOP_ADDRESS : '214 Market Street, San Francisco, CA 94105',
     'area'       => defined('SHOP_AREA') ? SHOP_AREA : 'View on map',
-    'phone'      => defined('SHOP_PHONE') ? SHOP_PHONE : '(415) 555-0120',
+    'phone'      => defined('SHOP_PHONE') ? SHOP_PHONE : '09123456789',
     'email'      => defined('SHOP_EMAIL') ? SHOP_EMAIL : 'hello@fixflow.com',
     'hours'      => (defined('SHOP_HOURS') && is_array(SHOP_HOURS)) ? SHOP_HOURS : ['Monday–Friday · 9 AM–6 PM', 'Saturday · 10 AM–4 PM'],
     'turnaround' => defined('SHOP_TURNAROUND') ? SHOP_TURNAROUND : '2–3 business days',
@@ -290,7 +290,7 @@ require __DIR__ . '/includes/header.php';
                         <?php foreach ([
                             ['customer_name', 'Full name', 'text', 'e.g. Jordan Lee', 100],
                             ['email', 'Email address', 'email', 'you@email.com', 100],
-                            ['phone', 'Phone number', 'tel', '(415) 555-0120', 25],
+                            ['phone', 'Phone number', 'tel', '09123456789', 25],
                             ['device_brand', 'Phone brand', 'text', 'e.g. Apple, Samsung', 50],
                             ['device_model', 'Phone model', 'text', 'e.g. iPhone 15 Pro', 50],
                         ] as [$id, $l, $type, $ph, $max]): ?>
