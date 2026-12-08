@@ -1,9 +1,10 @@
 <?php
-// Database settings (change these to match your MySQL setup)
-const DB_HOST = 'localhost';
-const DB_NAME = 'samfix';
-const DB_USER = 'root';
-const DB_PASS = 'abregana';   // usba lang ni if unsa pass sa inyo db
+// Database settings (reads Railway variables, falls back to local)
+define('DB_HOST', getenv('MYSQLHOST') ?: '127.0.0.1');
+define('DB_PORT', getenv('MYSQLPORT') ?: '3306');
+define('DB_NAME', getenv('MYSQLDATABASE') ?: 'samfix');
+define('DB_USER', getenv('MYSQLUSER') ?: 'root');
+define('DB_PASS', getenv('MYSQLPASSWORD') ?: 'jerex');   // local password only
 
 // App settings
 const APP_NAME = 'SamFix';
