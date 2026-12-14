@@ -284,18 +284,61 @@ require __DIR__ . '/includes/header.php';
                 </div>
                 <?php endif; ?>
 
-                <form action="request.php" method="post" class="space-y-6" data-validate>
+               <form action="request.php" method="post" class="space-y-6" data-validate>
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <div class="grid gap-6 md:grid-cols-2">
                         <?php foreach ([
-                            ['customer_name', 'Full name', 'text', 'e.g. Jordan Lee', 100],
-                            ['email', 'Email address', 'email', 'you@email.com', 100],
-                            ['phone', 'Phone number', 'tel', '09123456789', 25],
-                            ['device_brand', 'Phone brand', 'text', 'e.g. Apple, Samsung', 50],
-                            ['device_model', 'Phone model', 'text', 'e.g. iPhone 15 Pro', 50],
-                        ] as [$id, $l, $type, $ph, $max]): ?>
+                            [
+                                'customer_name',
+                                'Full name',
+                                'text',
+                                'e.g. Jordan Lee',
+                                100,
+                                "^(?=.*[A-Za-zÀ-ÿ])[A-Za-zÀ-ÿ .'-]+$",
+                                'Use letters, spaces, periods, apostrophes, or hyphens only.',
+                            ],
+                            [
+                                'email',
+                                'Email address',
+                                'email',
+                                'you@email.com',
+                                100,
+                                null,
+                                'Enter a valid email address.',
+                            ],
+                            [
+                                'phone',
+                                'Phone number',
+                                'tel',
+                                '09123456789',
+                                25,
+                                '^[0-9+()\\-\\s]{7,25}$',
+                                'Use 7–25 characters: digits, spaces, +, -, or parentheses.',
+                            ],
+                            [
+                                'device_brand',
+                                'Phone brand',
+                                'text',
+                                'e.g. Apple, Samsung',
+                                50,
+                                "^(?=.*[A-Za-z0-9])[A-Za-z0-9 .&/-]+$",
+                                'Use letters, numbers, spaces, or common brand symbols (., &, /, -).',
+                            ],
+                            [
+                                'device_model',
+                                'Phone model',
+                                'text',
+                                'e.g. iPhone 15 Pro',
+                                50,
+                                "^(?=.*[A-Za-z0-9])[A-Za-z0-9 .&/+-]+$",
+                                'Use letters, numbers, spaces, or model characters (., &, /, +, -).',
+                            ],
+                        ] as [$id, $l, $type, $ph, $max, $pat, $msg]): ?>
                         <div><label for="<?= $id ?>" class="<?= $label ?>"><?= $l ?></label>
-                            <input type="<?= $type ?>" id="<?= $id ?>" name="<?= $id ?>" required maxlength="<?= $max ?>" placeholder="<?= e($ph) ?>" class="<?= $field ?>"></div>
+                            <input type="<?= $type ?>" id="<?= $id ?>" name="<?= $id ?>" required maxlength="<?= $max ?>"
+                                   <?php if ($pat): ?>pattern="<?= e($pat) ?>"<?php endif; ?>
+                                   title="<?= e($msg) ?>" data-error="<?= e($msg) ?>"
+                                   placeholder="<?= e($ph) ?>" class="<?= $field ?>"></div>
                         <?php endforeach; ?>
                         <div><label for="service_id" class="<?= $label ?>">Repair type</label>
                                 <select id="service_id" name="service_id" required data-error="Please choose a repair type." class="<?= $field ?>">
@@ -308,7 +351,11 @@ require __DIR__ . '/includes/header.php';
             </div>
                     </div>
                     <div><label for="issue" class="<?= $label ?>">What is the problem?</label>
-                        <input type="text" id="issue" name="issue" required maxlength="255" placeholder="e.g. Cracked screen" class="<?= $field ?>"></div>
+                        <input type="text" id="issue" name="issue" required maxlength="255"
+                               pattern="^[\p{L}\p{N} ,.&()/'&quot;!?-]+$"
+                               title="Use letters, numbers, spaces, and basic punctuation only."
+                               data-error="Use letters, numbers, spaces, and basic punctuation only."
+                               placeholder="e.g. Cracked screen" class="<?= $field ?>"></div>
                     <div><label for="notes" class="<?= $label ?>">Notes</label>
                         <textarea id="notes" name="notes" rows="4" maxlength="1000" placeholder="Describe the issue, damage, or anything our technician should know." class="<?= $field ?>"></textarea></div>
                     <button type="submit" class="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition text-sm inline-flex items-center justify-center gap-2 shadow-sm">
@@ -374,6 +421,13 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('click', e => { if (e.target === modal) show(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
     if (document.getElementById('result')) document.getElementById('result').scrollIntoView({ block: 'nearest' });
+
+    const nameField = document.getElementById('customer_name');
+    if (nameField) {
+        nameField.addEventListener('input', () => {
+            nameField.value = nameField.value.replace(/[^A-Za-zÀ-ÿ .'-]/g, '');
+        });
+    }
 });
 </script>
 

@@ -59,6 +59,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'notes'         => $notes,
         ]);
 
+        // Regex format checks  <-- PUT IT HERE
+        if (!$errors) {
+            $patterns = [
+                'customer_name' => [$customerName, '/^(?=.*[\p{L}])[\p{L} .\'-]+$/u', 'Full name must contain letters only (no numbers or special symbols).'],
+                'email'         => [$email, '/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/', 'Please enter a valid email address.'],
+                'phone'         => [$phone, '/^[0-9+()\-\s]{7,25}$/', 'Please enter a valid phone number.'],
+                'device_brand'  => [$deviceBrand, '/^(?=.*[A-Za-z0-9])[A-Za-z0-9 .&\/-]+$/', 'Please enter a valid phone brand.'],
+                'device_model'  => [$deviceModel, '/^(?=.*[A-Za-z0-9])[A-Za-z0-9 .&\/+-]+$/', 'Please enter a valid phone model.'],
+                'issue'         => [$issue, '/^(?=.*[A-Za-z0-9])[A-Za-z0-9 ,.&()\/\'\"!?-]+$/', 'Please describe the problem using valid text characters.'],
+            ];
+            foreach ($patterns as $fieldKey => [$val, $regex, $msg]) {
+                if (!preg_match($regex, $val)) {
+                    $errors[$fieldKey] = $msg;
+                    break;
+                }
+            }
+        }
+
+        // Optional service: must exist in the database        // 2. Validate with the shared rules
+        $errors = validate_request_form([
+            'customer_name' => $customerName,
+            'email'         => $email,
+            'phone'         => $phone,
+            'device_brand'  => $deviceBrand,
+            'device_model'  => $deviceModel,
+            'issue'         => $issue,
+            'notes'         => $notes,
+        ]);
+
         // Optional service: must exist in the database
         $serviceId = null;
         if (!$errors && $serviceIdRaw !== '' && $serviceIdRaw !== 'other') {
@@ -268,6 +297,17 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     <?php endif; ?>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const nameField = document.getElementById('customer_name');
+    if (nameField) {
+        nameField.addEventListener('input', () => {
+            nameField.value = nameField.value.replace(/[^A-Za-zÀ-ÿ .'-]/g, '');
+        });
+    }
+});
+</script>
 
 <?php
 require_once __DIR__ . '/includes/footer.php';
