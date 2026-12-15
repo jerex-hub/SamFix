@@ -251,7 +251,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label for="phone" class="<?= $labelCls ?>">Phone number</label>
-                        <input type="text" id="phone" name="phone" value="<?= e($_POST['phone'] ?? '') ?>" required placeholder="(415) 555-0120" class="<?= $inputCls ?>">
+                        <input type="text" id="phone" name="phone" value="<?= e($_POST['phone'] ?? '') ?>" required placeholder="+63 123 456 7890" class="<?= $inputCls ?>">
                     </div>
                     <div>
                         <label for="device_brand" class="<?= $labelCls ?>">Phone brand</label>

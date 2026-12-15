@@ -10,14 +10,14 @@ $pageTitle = 'Customer Portal';
 $activeNav = 'services';
 $services  = [];
 $error     = '';
-$cur       = '₱';   // same currency as the admin dashboard
+$cur       = '₱';
 
 // Constants may be undefined, and "SHOP_NAME ?? x" throws on an undefined constant, so check with defined().
 $shop = [
     'name'       => defined('SHOP_NAME') ? SHOP_NAME : 'Downtown Service Center',
     'address'    => defined('SHOP_ADDRESS') ? SHOP_ADDRESS : '214 Market Street, San Francisco, CA 94105',
     'area'       => defined('SHOP_AREA') ? SHOP_AREA : 'View on map',
-    'phone'      => defined('SHOP_PHONE') ? SHOP_PHONE : '09123456789',
+    'phone'      => defined('SHOP_PHONE') ? SHOP_PHONE : '+63 123 456 7890',
     'email'      => defined('SHOP_EMAIL') ? SHOP_EMAIL : 'hello@fixflow.com',
     'hours'      => (defined('SHOP_HOURS') && is_array(SHOP_HOURS)) ? SHOP_HOURS : ['Monday–Friday · 9 AM–6 PM', 'Saturday · 10 AM–4 PM'],
     'turnaround' => defined('SHOP_TURNAROUND') ? SHOP_TURNAROUND : '2–3 business days',
@@ -310,7 +310,7 @@ require __DIR__ . '/includes/header.php';
                                 'phone',
                                 'Phone number',
                                 'tel',
-                                '09123456789',
+                                '+63 123 456 7890',
                                 25,
                                 '^[0-9+()\\-\\s]{7,25}$',
                                 'Use 7–25 characters: digits, spaces, +, -, or parentheses.',
