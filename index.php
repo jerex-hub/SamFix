@@ -290,7 +290,7 @@ require __DIR__ . '/includes/header.php';
                         <?php foreach ([
                             [
                                 'customer_name',
-                                'Full name',
+                                'Name',
                                 'text',
                                 'e.g. Jordan Lee',
                                 100,

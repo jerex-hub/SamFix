@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Regex format checks  <-- PUT IT HERE
         if (!$errors) {
             $patterns = [
-                'customer_name' => [$customerName, '/^(?=.*[\p{L}])[\p{L} .\'-]+$/u', 'Full name must contain letters only (no numbers or special symbols).'],
+                'customer_name' => [$customerName, '/^(?=.*[\p{L}])[\p{L} .\'-]+$/u', 'Name must contain letters only (no numbers or special symbols).'],
                 'email'         => [$email, '/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/', 'Please enter a valid email address.'],
                 'phone'         => [$phone, '/^[0-9+()\-\s]{7,25}$/', 'Please enter a valid phone number.'],
                 'device_brand'  => [$deviceBrand, '/^(?=.*[A-Za-z0-9])[A-Za-z0-9 .&\/-]+$/', 'Please enter a valid phone brand.'],
@@ -235,10 +235,10 @@ require_once __DIR__ . '/includes/header.php';
             <form method="POST" action="request.php" class="space-y-6">
                 <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 
-                <!-- Full name / Email -->
+                <!-- Name / Email -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                        <label for="customer_name" class="<?= $labelCls ?>">Full name</label>
+                        <label for="customer_name" class="<?= $labelCls ?>">Name</label>
                         <input type="text" id="customer_name" name="customer_name" value="<?= e($_POST['customer_name'] ?? '') ?>" required placeholder="e.g. Jordan Lee" class="<?= $inputCls ?>">
                     </div>
                     <div>

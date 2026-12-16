@@ -21,7 +21,7 @@ ALTER TABLE repair_requests
 -- First administrator
 -- Username: admin    Password: Admin@123   (change this after your first login)
 INSERT INTO administrators (username, password_hash) VALUES
-('jerex', '$2y$10$P3Whw7YeFA/JcxjA.TbdMuQoGLR1fosMkveMGID6gb8WR8fN583GC'); 
+('sam', '$2y$10$hLkE8kKuvCpM3y/PN2HLV.fDErUK7Qh06KMKBjmKQ871FiaI9dF8m');
 
 -- Sample services (edit names and prices to match your shop)
 INSERT INTO services (service_name, description, base_price) VALUES
@@ -32,9 +32,11 @@ INSERT INTO services (service_name, description, base_price) VALUES
 ('Software Reset & Update', 'Fix freezing, boot loops and failed updates.',               500.00),
 ('Camera Repair',           'Replace a broken front or rear camera.',                    1100.00);
 
+START TRANSACTION;
 DELETE FROM administrators;
 DELETE FROM repair_requests;
 DELETE FROM technicians;
+ROLLBACK;
 
 SELECT * FROM administrators;
 SELECT * FROM repair_requests;
